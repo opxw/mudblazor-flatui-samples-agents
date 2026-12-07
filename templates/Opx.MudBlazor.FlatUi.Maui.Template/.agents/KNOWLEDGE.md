@@ -1,6 +1,6 @@
 # Repository knowledge
 
-- Current dependency: official NuGet.org 2.2.9, repository signature verified 2026-11-27. Nupkg SHA256 09E75269DCC5319FE9534EB3991DFBDF23DD43783E11C909C3CABB6A15B5329E. DLL SHA256 E09530A6F2D4E6A8B5A05EAC9795FCDFCDA6193FB2B427970271690E58A871FA; CSS SHA256 184033BB4EBF043465D5064E020DE2DDB21D7AD468FC565C7049A6B271375D8D; readable/minified JavaScript SHA256 F4DBFB7741B03133C8844C5F9370E00106BBDA50BE09C6C00FE5AB646EC1DB0A and 41EB96E404B3679352CE450983EF0A8823A0A1C35D791C1C02D76139EFB963A7; grouped-grid-scrollbars.js remains 68355696CE6FC902DACCADEB467F3C11B8976CBD816816A1C9CE04887767CA93; theme bootstrap SHA256 is F4E7D397584B79AA13E0A362FFFB7A7D3E47C5CAA9FEBDC97F2C694BD2115D82. Package metadata records commit f0a5102f5f9c21f45d73e676ce1644cdd49f47ca. Dependencies remain MudBlazor 9.14.0, Markdig 1.6.0, HtmlSanitizer 11.0.26, and Blazor Components 10.0.12. Settings now persists independent desktop and tablet/phone component gaps through `WidgetGapPx` and `MobileWidgetGapPx` (defaults 16px/12px, bounds 0-32px), while CRUD/FormModal two-line headers use content-fitting line boxes and preserve Back, ellipsis, body-scroll, and fixed-footer ownership.
+- Current dependency: official NuGet.org 2.2.15, repository signature verified 2026-12-07. Nupkg SHA256 CEA6E51CB818EC9A0969A932EA8B6F493EE092D37678BCF1E4B14C3741E329E0C. DLL SHA256 6CEA7D9A03641FA839D2B3D1F85F35A891C4414C794DFD3A5CEB624414A4C757; CSS SHA256 767C4BA9912FA36F876B9C71B4EC6D42701AE06C4EFECAEACC61E9C0F62FAC39. Readable/minified JavaScript, grouped-grid-scrollbars.js, theme bootstrap, and browser.js remain unchanged. Package metadata records commit 739b1c5ca4a3cd9a54df9d9325655c949175beef, while its signed payload contains the later grid/header implementation visible at source 5148d54f31f705cf72c3265be17e4cbe968645e8. Dependencies remain MudBlazor 9.14.0, Markdig 1.6.0, HtmlSanitizer 11.0.26, and Blazor Components 10.0.12. It adds FlatDataGrid/XLSX column groups, opaque inset sticky-header separators, the RTL-aware logical start grid line, and one resolved FlatAppShell responsive drawer state without changing the single grid scroller or host-owned export boundary.
 
 ## MAUI/Web Back ownership decision
 
@@ -25,6 +25,8 @@ This repository-local ledger preserves accepted OPX Flat UI knowledge for agents
 - The rules and docs/UI-NON-OVERLAP.md require four-edge clearance and a shared desktop/mobile query for sortable, searchable, wrapped, filterable record grids. These defaults apply to new or updated compositions through supported NuGet configuration.
 
 ## Current canonical snapshot
+
+- Previous dependency: official NuGet.org 2.2.9, repository signature verified 2026-11-27. Nupkg SHA256 09E75269DCC5319FE9534EB3991DFBDF23DD43783E11C909C3CABB6A15B5329E. DLL SHA256 E09530A6F2D4E6A8B5A05EAC9795FCDFCDA6193FB2B427970271690E58A871FA; CSS SHA256 184033BB4EBF043465D5064E020DE2DDB21D7AD468FC565C7049A6B271375D8D. It introduced persisted desktop/mobile component gaps and content-fitting CRUD/FormModal two-line headers.
 
 - Previous dependency: official NuGet.org 2.2.8, repository signature verified 2026-11-20. Nupkg SHA256 528F80CADCA82A05615874DAFE1CB5A91824A187C87A86ED71D801B6428317E9. CSS SHA256 A4AA97D7A2330DF6622C8E2A4CDE1CECB25A655F40629E27B9803B112F30E123; readable/minified JavaScript SHA256 5446D6D616731507E5450E9E543883166314A99BFAB846D83FE6C4AA91174D0E and D588F934C8076DE582325209ED2AB5DAB4243C0C81BF1BE2934EFA52EA11993F; grouped-grid-scrollbars.js SHA256 68355696CE6FC902DACCADEB467F3C11B8976CBD816816A1C9CE04887767CA93. Package metadata records commit 80f88c6. It corrected grouped-grid thumb visibility while preserving native scroll ownership.
 
@@ -98,7 +100,7 @@ This repository-local ledger preserves accepted OPX Flat UI knowledge for agents
 - Official 2.1.23 nupkg SHA-256: `A5BA761FC1BB2C1BB969CAE2AA1C9E7A5E772970D3A6FB86A0043DB02F9645C5`. NuGet.org repository signature verified. CSS SHA-256 remains `43283F075176C584A8AE7EC4D60846CF8BFA4959A09384082D48CE206474BDD2`; device and Linux evidence remain separate from Windows builds.
 
 - Consumer UI authority: this repository and shared `samples/Opx.MudBlazor.FlatUi.Showcase` composition.
-- Reusable UI dependency: public NuGet `Opx.MudBlazor.FlatUi` `2.2.9`; package source checkout is inspection authority only, never a consumer `ProjectReference`.
+- Reusable UI dependency: public NuGet `Opx.MudBlazor.FlatUi` `2.2.15`; package source checkout is inspection authority only, never a consumer `ProjectReference`.
 - MudBlazor baseline: `9.14.0`; consumer contract schema: `3.1`; default theme: Light.
 - Default color palette is the built-in package ID `fluent-blue`; Restore returns to it, while an explicitly saved user palette remains authoritative until restored.
 - Web and MAUI load the shared Showcase routes/navigation; native-only diagnostics remain host-owned.
@@ -120,6 +122,10 @@ This repository-local ledger preserves accepted OPX Flat UI knowledge for agents
 - `FlatDataGrid<TItem>` can generate a native `.xlsx` from effective visible columns and localized formatted values when `ExportVisible=true` and no `OnExport` override is supplied. `Items` is the displayed-view default; `ExcelExportItems` must already be materialized in the host-owned filtered/sorted order. Server, virtualized, unbounded, permission-sensitive, background, or native-file exports stay on the compatible `OnExport`/result seams.
 
 ## Durable UI and behavior decisions
+
+- Grouped `FlatDataGrid` sticky headers use opaque package surfaces and inset one-pixel `--border` top/seam lines; collapsed borders, `--border-strong`, duplicate consumer separators, and header-background overrides are forbidden. Vertical grid lines include the RTL-aware logical start edge.
+- `FlatDataGrid.ColumnGroups` and built-in XLSX merged headers share effective visible/preference ordering. Export remains materialized-view-only unless host `OnExport` takes precedence.
+- `FlatAppShell` is the sole responsive drawer-state owner: Temporary on responsive viewports, Persistent otherwise, with variant, backdrop, AppBar offset, and content offset driven by the same resolved state.
 
 - Desktop `FlatPageKind.Module` full-height behavior depends on DOM structure: the rendered `.page-content.module-page` must be a direct child of `.monitor-main`, with the direct `.module-panel` flexing into the remaining shell height. A consumer wrapper around `FlatPage`, including `display: contents`, still breaks the direct-child selector. The page exclusively owns outer gutters; direct filters/results do not repeat side/bottom margins, and one adjacent section owns the inter-section gap. Preserve package-owned bottom spacing, AppBar/safe-area offsets, intrinsic filters/actions, shrinkable content, and fixed sibling pager; do not duplicate the geometry in consumer CSS. Tablet and phone retain their responsive/natural-flow contract.
 - Desktop grid/report paging uses one in-panel horizontal row: summary at logical start, page-size selector and First/Previous/current/Next/Last controls at logical end, vertically centered and non-wrapping. Summary uses `--opx-type-metadata` at normal `400` weight; page-size/navigation typography and geometry remain package-owned. No duplicate footer gutter or blank region may follow the pager. Mobile may stack only when clipping would otherwise occur.
