@@ -55,6 +55,10 @@ The custom controls exist only for the bounded desktop table. At `900px` and bel
 
 The ERP Work Orders source sample applies this contract to production-order operation details. It combines a bounded desktop viewport with fixed `WidthPx` columns, `WordWrap` on Description, `AutoRowHeight`, vertical and horizontal separators, a sticky header, and sample-local `8px 12px` detail-cell padding. The package scroller remains the only overflow owner.
 
+For `FlatDataGrid.ColumnGroups`, signed NuGet.org package `2.2.15` keeps both header rows opaque while they are sticky. The top edge and separator between the group row and child-header row are painted inside the group cells with the same one-pixel `--border` token as ordinary grid lines instead of relying on collapsed table borders. Vertical lines also include the RTL-aware logical start edge. This keeps every edge visible with consistent visual weight and prevents scrolling row borders from showing through the header seam. Consumers must not add header-background, separator, or border overrides.
+
+Signed NuGet.org package `2.2.17` supersedes that paint path with Chromium-safe separated table borders, an isolated sticky header, opaque header surfaces, and real one-pixel group top/bottom borders. Header dimensions, sort/filter controls, column widths, RTL logical edges, and the single package scroller remain unchanged. Consumers must not restore collapsed borders, inset-shadow seams, doubled first-column edges, or local grid CSS.
+
 `GroupHeaderAlignment` accepts `Left` (the default), `Center`, or `Right`. The component enforces both text alignment and the flex/grid content axis, so application-level button styles cannot silently move group labels away from the requested alignment. The same setting applies to desktop and responsive group headers.
 
 ## Responsive behavior

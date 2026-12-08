@@ -1,6 +1,6 @@
 # Repository agent instructions
 
-NuGet `2.2.15` is the accepted signed public baseline. It adds FlatDataGrid/XLSX grouped headers, opaque inset sticky-header separators, an RTL-aware logical start grid edge, and one resolved FlatAppShell responsive drawer state while retaining the 2.2.9 spacing and CRUD/FormModal contracts. Keep the consumer NuGet-only; do not emulate package header, border, export grouping, scroller, backdrop, or shell-offset behavior locally.
+NuGet `2.2.17` is the accepted signed public baseline. It adds deterministic `FlatAppShell` Auto-theme synchronization and retains Chromium-safe separated grid borders, grouped grid/XLSX headers, RTL-aware logical edges, one responsive drawer state, and the 2.2.9 spacing/CRUD contracts. Keep the consumer NuGet-only; do not emulate package theme, grid, scroller, backdrop, or shell-offset behavior locally.
 
 NuGet 2.2.1 visible-idle recovery: read `.agents/skills/opx-flat-ui-development/references/upstream-2.2.1.md` and `docs/WEB-RECONNECT.md`. After 30 seconds without activity, return/input or retrying/show events may trigger one bounded heartbeat without hidden/pagehide. Keep it event-driven, offline-aware and single-flight; preserve 600ms timeout, unsafe-work guards and separate Web/MAUI ownership.
 
@@ -98,7 +98,7 @@ Before creating or changing a page, layout, reusable component, CSS rule, naviga
 - `samples/Opx.MudBlazor.FlatUi.Showcase` is the shared behavioral and composition source of truth for page development.
 - For initialized admin consumers, host `MainLayout.razor` plus shared `ShowcaseNavigationCatalog` are the source of truth for mandatory Settings and the default searchable navigation scaffold.
 - NuGet `Opx.MudBlazor.FlatUi` is the only consumer dependency for reusable components; the package-source checkout is inspection authority, not a local reference.
-- The accepted public baseline is NuGet `Opx.MudBlazor.FlatUi` 2.2.15. Import additive package contracts into rules, skills, templates, and audits while preserving this repository's NuGet-only consumer boundary.
+- The accepted public baseline is NuGet `Opx.MudBlazor.FlatUi` 2.2.17. Import additive package contracts into rules, skills, templates, and audits while preserving this repository's NuGet-only consumer boundary.
 - `docs` and `README.md` explain the implemented contract but do not override compiled source.
 
 When source, rules, and documentation disagree, do not silently choose one. Preserve the accepted behavior, update stale documentation/rules in the same change, and report any unresolved conflict.

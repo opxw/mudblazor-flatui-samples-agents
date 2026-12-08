@@ -1,10 +1,10 @@
 {
   "$schema": "flat-ui.mobile.contract.schema.json",
   "schemaVersion": "3.1",
-  "contractVersion": "2.2.15",
+  "contractVersion": "2.2.17",
   "packages": {
     "Microsoft.Maui.Controls": "10.0.90",
-    "Opx.MudBlazor.FlatUi": "2.2.15",
+    "Opx.MudBlazor.FlatUi": "2.2.17",
     "MudBlazor": "9.14.0",
     "CommunityToolkit.Maui": "15.0.1"
   },
@@ -80,7 +80,7 @@
     "ordinaryTextSelectable": false,
     "textboxSelectionPreserved": true,
     "reusableCssFromPackageOnly": true,
-    "opxPackageCssSha256": "767C4BA9912FA36F876B9C71B4EC6D42701AE06C4EFECAEACC61E9C0F62FAC39",
+    "opxPackageCssSha256": "440A66124A733C7106F85D62BFBB5FA54CB630BE59D110EF096631BCA3B63D2B",
     "opxGroupedGridScrollbarModuleSha256": "68355696CE6FC902DACCADEB467F3C11B8976CBD816816A1C9CE04887767CA93"
   },
   "verification": {
