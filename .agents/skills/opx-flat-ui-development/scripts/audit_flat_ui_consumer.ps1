@@ -9,13 +9,13 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$expectedContractVersion = "2.2.17"
+$expectedContractVersion = "2.2.19"
 $expectedPackages = [ordered]@{
-    "Opx.MudBlazor.FlatUi" = "2.2.17"
+    "Opx.MudBlazor.FlatUi" = "2.2.19"
     "MudBlazor" = "9.14.0"
 }
 $expectedHostCssSha256 = "3BCB8DDE3956E3ACEF5CD91C779882222871DB6BA53F48D9237CC70F2E5C18F7"
-$expectedPackageCssSha256 = "440A66124A733C7106F85D62BFBB5FA54CB630BE59D110EF096631BCA3B63D2B"
+$expectedPackageCssSha256 = "30A067EBA134C731BDA36513AF1326861D7DE0F1DA06543FE749CC979EB59071"
 $expectedGroupedGridScrollbarModuleSha256 = "68355696CE6FC902DACCADEB467F3C11B8976CBD816816A1C9CE04887767CA93"
 $expectedExactSampleHashes = [ordered]@{
     "Components\Layout\MainLayout.razor" = "6DEE59C280F9E1345DB1592D1E08FAF7FBDA96A28CBFABDBC38509F6DCE07C19"
@@ -700,7 +700,7 @@ if (-not (Test-Path -LiteralPath $packageCssPath)) {
 else {
     $packageCssHash = (Get-FileHash -LiteralPath $packageCssPath -Algorithm SHA256).Hash
     if ($packageCssHash -cne $expectedPackageCssSha256) {
-        Add-Violation "Restored OPX package stylesheet hash must be $expectedPackageCssSha256 for package 2.2.17; found $packageCssHash."
+        Add-Violation "Restored OPX package stylesheet hash must be $expectedPackageCssSha256 for package 2.2.19; found $packageCssHash."
     }
 }
 $groupedGridScrollbarModulePath = Join-Path $nugetPackagesRoot "opx.mudblazor.flatui\$($expectedPackages['Opx.MudBlazor.FlatUi'])\staticwebassets\grouped-grid-scrollbars.js"
@@ -710,7 +710,7 @@ if (-not (Test-Path -LiteralPath $groupedGridScrollbarModulePath)) {
 else {
     $groupedGridScrollbarModuleHash = (Get-FileHash -LiteralPath $groupedGridScrollbarModulePath -Algorithm SHA256).Hash
     if ($groupedGridScrollbarModuleHash -cne $expectedGroupedGridScrollbarModuleSha256) {
-        Add-Violation "Restored grouped-grid scrollbar module hash must be $expectedGroupedGridScrollbarModuleSha256 for package 2.2.17; found $groupedGridScrollbarModuleHash."
+        Add-Violation "Restored grouped-grid scrollbar module hash must be $expectedGroupedGridScrollbarModuleSha256 for package 2.2.19; found $groupedGridScrollbarModuleHash."
     }
 }
 

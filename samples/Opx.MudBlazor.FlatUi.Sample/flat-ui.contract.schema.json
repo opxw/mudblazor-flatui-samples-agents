@@ -20,7 +20,7 @@
       "const": "3.1"
     },
     "contractVersion": {
-      "const": "2.2.17"
+      "const": "2.2.19"
     },
     "source": {
       "type": "object",
@@ -41,7 +41,7 @@
       "required": ["Opx.MudBlazor.FlatUi", "MudBlazor"],
       "properties": {
         "Opx.MudBlazor.FlatUi": {
-          "const": "2.2.17"
+          "const": "2.2.19"
         },
         "MudBlazor": {
           "const": "9.14.0"
@@ -484,7 +484,7 @@
           "properties": {
             "reusableCssSource": { "const": "package-only" },
             "packageStylesheet": { "const": "_content/Opx.MudBlazor.FlatUi/opx-flat-ui.css" },
-            "packageStylesheetSha256": { "const": "440A66124A733C7106F85D62BFBB5FA54CB630BE59D110EF096631BCA3B63D2B" },
+            "packageStylesheetSha256": { "const": "30A067EBA134C731BDA36513AF1326861D7DE0F1DA06543FE749CC979EB59071" },
             "groupedGridScrollbarModule": { "const": "_content/Opx.MudBlazor.FlatUi/grouped-grid-scrollbars.js" },
             "groupedGridScrollbarModuleSha256": { "const": "68355696CE6FC902DACCADEB467F3C11B8976CBD816816A1C9CE04887767CA93" },
             "mudBlazorStylesheet": { "const": "_content/MudBlazor/MudBlazor.min.css" },

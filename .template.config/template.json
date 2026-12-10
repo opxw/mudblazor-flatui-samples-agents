@@ -2,13 +2,13 @@
   "$schema": "http://json.schemastore.org/template",
   "author": "opx",
   "classifications": ["Web", "Blazor", "MudBlazor", "OPX"],
-  "identity": "Opx.MudBlazor.FlatUi.Web.Template.2.2.17.MudBlazor9140",
+  "identity": "Opx.MudBlazor.FlatUi.Web.Template.2.2.19.MudBlazor9140",
   "name": "OPX MudBlazor Flat UI Web",
   "shortName": "opx-flatui-web",
   "sourceName": "Opx.MudBlazor.FlatUi.Sample",
   "defaultName": "Opx.FlatUi.App",
   "preferNameDirectory": true,
-  "description": "Creates an OPX Flat UI Blazor Web app pinned to the verified 2.2.17 consumer contract with MudBlazor 9.14.0, including deterministic Auto-theme synchronization, Chromium-safe separated grid borders, grouped grid/XLSX column groups, synchronized responsive drawer ownership, first-paint font/density restoration, persisted desktop/mobile component spacing, a theme-aware root startup gate before Router, configurable reconnect-style Memuat halaman spinner, Device/Manual font ownership, adaptive responsive rules, package-owned reusable CSS, runtime OPX attribution, Settings, and the default sidebar.",
+  "description": "Creates an OPX Flat UI Blazor Web app pinned to the verified 2.2.19 consumer contract with MudBlazor 9.14.0, including deterministic Auto-theme synchronization, Chromium-safe separated grid borders, grouped grid/XLSX column groups, synchronized responsive drawer ownership, first-paint font/density restoration, persisted desktop/mobile component spacing, a theme-aware root startup gate before Router, configurable reconnect-style Memuat halaman spinner, Device/Manual font ownership, adaptive responsive rules, package-owned reusable CSS, runtime OPX attribution, Settings, and the default sidebar.",
   "tags": {
     "language": "C#",
     "type": "project"

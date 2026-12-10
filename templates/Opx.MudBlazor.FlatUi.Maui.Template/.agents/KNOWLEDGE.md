@@ -1,6 +1,6 @@
 # Repository knowledge
 
-- Current dependency: official NuGet.org 2.2.17, repository signature verified 2026-12-08. Nupkg SHA256 4A458A05D4F8E6AA850125EB57AF0684AE1F6F76C07D5992A0549527572C7D10. DLL SHA256 EF826D1A61B2DCD062D822027269CF5240B7737993E8AC81DD8E59BF2DA6CF11; CSS SHA256 440A66124A733C7106F85D62BFBB5FA54CB630BE59D110EF096631BCA3B63D2B. Readable/minified JavaScript, grouped-grid-scrollbars.js, theme bootstrap, and browser.js remain unchanged. Package metadata records commit ebdfc7eb1b6774be24c5f647c0ddbc686ddd7a0f, while its signed payload includes the published 2.2.17 theme synchronization. Dependencies remain MudBlazor 9.14.0, Markdig 1.6.0, HtmlSanitizer 11.0.26, and Blazor Components 10.0.12. It makes `FlatAppShell` apply the normalized requested theme after interactive mount and on mode changes, preserving `theme-auto` while immediately adding the browser-resolved theme class. It also retains Chromium-safe separated grid borders, grouped headers, logical start edges, responsive drawer ownership, and the single grid scroller.
+- Current dependency: official NuGet.org 2.2.19, repository signature verified 2026-12-10. Nupkg SHA-256 `D11D78AF0228B21ADAC9CE5007C1D48019FFF05B019E275322AB30DC29A7536F`, DLL SHA-256 `956F6B8DC1B7972D405123ABCCF8BEC2040D4269F850B0212681A1041B2FB818`, CSS SHA-256 `30A067EBA134C731BDA36513AF1326861D7DE0F1DA06543FE749CC979EB59071`. The host owns virtual queries, authorization, server-side export, and responsive presentation. Browser column visibility is scoped by grid, user, and tenant and is a preference only. See `.agents/skills/opx-flat-ui-development/references/upstream-2.2.19.md`.
 
 ## MAUI/Web Back ownership decision
 
@@ -100,7 +100,7 @@ This repository-local ledger preserves accepted OPX Flat UI knowledge for agents
 - Official 2.1.23 nupkg SHA-256: `A5BA761FC1BB2C1BB969CAE2AA1C9E7A5E772970D3A6FB86A0043DB02F9645C5`. NuGet.org repository signature verified. CSS SHA-256 remains `43283F075176C584A8AE7EC4D60846CF8BFA4959A09384082D48CE206474BDD2`; device and Linux evidence remain separate from Windows builds.
 
 - Consumer UI authority: this repository and shared `samples/Opx.MudBlazor.FlatUi.Showcase` composition.
-- Reusable UI dependency: public NuGet `Opx.MudBlazor.FlatUi` `2.2.17`; package source checkout is inspection authority only, never a consumer `ProjectReference`.
+- Reusable UI dependency: public NuGet `Opx.MudBlazor.FlatUi` `2.2.19`; package source checkout is inspection authority only, never a consumer `ProjectReference`.
 - MudBlazor baseline: `9.14.0`; consumer contract schema: `3.1`; default theme: Light.
 - Default color palette is the built-in package ID `fluent-blue`; Restore returns to it, while an explicitly saved user palette remains authoritative until restored.
 - Web and MAUI load the shared Showcase routes/navigation; native-only diagnostics remain host-owned.
