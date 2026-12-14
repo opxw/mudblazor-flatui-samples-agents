@@ -9,13 +9,13 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$expectedContractVersion = "2.2.19"
+$expectedContractVersion = "2.2.24"
 $expectedPackages = [ordered]@{
-    "Opx.MudBlazor.FlatUi" = "2.2.19"
-    "MudBlazor" = "9.14.0"
+    "Opx.MudBlazor.FlatUi" = "2.2.24"
+    "MudBlazor" = "9.15.0"
 }
 $expectedHostCssSha256 = "3BCB8DDE3956E3ACEF5CD91C779882222871DB6BA53F48D9237CC70F2E5C18F7"
-$expectedPackageCssSha256 = "30A067EBA134C731BDA36513AF1326861D7DE0F1DA06543FE749CC979EB59071"
+$expectedPackageCssSha256 = "F119F0384EBB8958431BF49E83A3305BCE7E79C0927A7527C079806C8A78FB43"
 $expectedGroupedGridScrollbarModuleSha256 = "68355696CE6FC902DACCADEB467F3C11B8976CBD816816A1C9CE04887767CA93"
 $expectedExactSampleHashes = [ordered]@{
     "Components\Layout\MainLayout.razor" = "6DEE59C280F9E1345DB1592D1E08FAF7FBDA96A28CBFABDBC38509F6DCE07C19"
@@ -700,7 +700,7 @@ if (-not (Test-Path -LiteralPath $packageCssPath)) {
 else {
     $packageCssHash = (Get-FileHash -LiteralPath $packageCssPath -Algorithm SHA256).Hash
     if ($packageCssHash -cne $expectedPackageCssSha256) {
-        Add-Violation "Restored OPX package stylesheet hash must be $expectedPackageCssSha256 for package 2.2.19; found $packageCssHash."
+        Add-Violation "Restored OPX package stylesheet hash must be $expectedPackageCssSha256 for package 2.2.24; found $packageCssHash."
     }
 }
 $groupedGridScrollbarModulePath = Join-Path $nugetPackagesRoot "opx.mudblazor.flatui\$($expectedPackages['Opx.MudBlazor.FlatUi'])\staticwebassets\grouped-grid-scrollbars.js"
@@ -710,7 +710,7 @@ if (-not (Test-Path -LiteralPath $groupedGridScrollbarModulePath)) {
 else {
     $groupedGridScrollbarModuleHash = (Get-FileHash -LiteralPath $groupedGridScrollbarModulePath -Algorithm SHA256).Hash
     if ($groupedGridScrollbarModuleHash -cne $expectedGroupedGridScrollbarModuleSha256) {
-        Add-Violation "Restored grouped-grid scrollbar module hash must be $expectedGroupedGridScrollbarModuleSha256 for package 2.2.19; found $groupedGridScrollbarModuleHash."
+        Add-Violation "Restored grouped-grid scrollbar module hash must be $expectedGroupedGridScrollbarModuleSha256 for package 2.2.24; found $groupedGridScrollbarModuleHash."
     }
 }
 
@@ -808,12 +808,11 @@ if (Test-Path -LiteralPath $appPath) {
     }
 
     $poweredByComment = '<!-- Powered by opx (github.com/opxw) -->'
-    $commentMatches = [regex]::Matches($appSource, [regex]::Escape($poweredByComment)).Count
-    $bodyIndex = $appSource.IndexOf('<body>', [StringComparison]::Ordinal)
-    $commentIndex = $appSource.IndexOf($poweredByComment, [StringComparison]::Ordinal)
-    $rootGateIndex = $appSource.IndexOf('<RootStartupGate', [StringComparison]::Ordinal)
-    if ($commentMatches -ne 1 -or $bodyIndex -lt 0 -or $commentIndex -le $bodyIndex -or $rootGateIndex -le $commentIndex) {
-        Add-Violation "Components/App.razor must emit exactly one '$poweredByComment' through MarkupString immediately inside the body before RootStartupGate. A literal Razor HTML comment is removed during compilation."
+    $attributionMatches = [regex]::Matches($appSource, '<FlatPoweredBy\b').Count
+    if ($attributionMatches -ne 1 -or
+        $appSource -cnotmatch '<body>\s*<FlatPoweredBy\s*/>\s*<RootStartupGate\b' -or
+        $appSource.Contains($poweredByComment, [StringComparison]::Ordinal)) {
+        Add-Violation "Components/App.razor must use one <FlatPoweredBy /> as the first child of body before RootStartupGate."
     }
     if ($appSource.Contains('<Router', [StringComparison]::Ordinal) -or $appSource.Contains('<Routes', [StringComparison]::Ordinal)) {
         Add-Violation "Components/App.razor must not create Router or Routes before RootStartupGate completes."

@@ -1,6 +1,6 @@
 # Repository knowledge
 
-- Current dependency: official NuGet.org 2.2.19, repository signature verified 2026-12-10. Nupkg SHA-256 `D11D78AF0228B21ADAC9CE5007C1D48019FFF05B019E275322AB30DC29A7536F`, DLL SHA-256 `956F6B8DC1B7972D405123ABCCF8BEC2040D4269F850B0212681A1041B2FB818`, CSS SHA-256 `30A067EBA134C731BDA36513AF1326861D7DE0F1DA06543FE749CC979EB59071`. The host owns virtual queries, authorization, server-side export, and responsive presentation. Browser column visibility is scoped by grid, user, and tenant and is a preference only. See `.agents/skills/opx-flat-ui-development/references/upstream-2.2.19.md`.
+- Current dependency: signed NuGet.org 2.2.24. Nupkg SHA-256 `215E5BF36BE81C4B0DDA963C93CDE74C62F6FA05EAB566B8DEFF227DCA617B77`, DLL SHA-256 `8BCF55287F768B0DF1D202C7756BA1F7018C217A0D7901B2C67A04BEB3264107`, CSS SHA-256 `F119F0384EBB8958431BF49E83A3305BCE7E79C0927A7527C079806C8A78FB43`. The package preserves theme across enhanced navigation and exposes the Web attribution component. MudBlazor remains at 9.15.0 and Blazor Components at 10.0.16. See `.agents/skills/opx-flat-ui-development/references/upstream-2.2.24.md`.
 
 ## MAUI/Web Back ownership decision
 
@@ -100,8 +100,8 @@ This repository-local ledger preserves accepted OPX Flat UI knowledge for agents
 - Official 2.1.23 nupkg SHA-256: `A5BA761FC1BB2C1BB969CAE2AA1C9E7A5E772970D3A6FB86A0043DB02F9645C5`. NuGet.org repository signature verified. CSS SHA-256 remains `43283F075176C584A8AE7EC4D60846CF8BFA4959A09384082D48CE206474BDD2`; device and Linux evidence remain separate from Windows builds.
 
 - Consumer UI authority: this repository and shared `samples/Opx.MudBlazor.FlatUi.Showcase` composition.
-- Reusable UI dependency: public NuGet `Opx.MudBlazor.FlatUi` `2.2.19`; package source checkout is inspection authority only, never a consumer `ProjectReference`.
-- MudBlazor baseline: `9.14.0`; consumer contract schema: `3.1`; default theme: Light.
+- Reusable UI dependency: public NuGet `Opx.MudBlazor.FlatUi` `2.2.24`; package source checkout is inspection authority only, never a consumer `ProjectReference`.
+- MudBlazor baseline: `9.15.0`; consumer contract schema: `3.1`; default theme: Light.
 - Default color palette is the built-in package ID `fluent-blue`; Restore returns to it, while an explicitly saved user palette remains authoritative until restored.
 - Web and MAUI load the shared Showcase routes/navigation; native-only diagnostics remain host-owned.
 - The canonical registry has 76 unique PageIds and routes. Every PageId maps exactly once to one of 45 declared profiles in `showcase-behavior-registry.md`.

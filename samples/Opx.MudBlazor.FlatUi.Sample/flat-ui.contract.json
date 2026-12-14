@@ -1,14 +1,14 @@
 {
   "$schema": "flat-ui.contract.schema.json",
   "schemaVersion": "3.1",
-  "contractVersion": "2.2.19",
+  "contractVersion": "2.2.24",
   "source": {
     "repository": "mudblazor-flat-ui",
     "samplePath": "samples/Opx.MudBlazor.FlatUi.Showcase"
   },
   "packages": {
-    "Opx.MudBlazor.FlatUi": "2.2.19",
-    "MudBlazor": "9.14.0"
+    "Opx.MudBlazor.FlatUi": "2.2.24",
+    "MudBlazor": "9.15.0"
   },
   "canonicalSample": {
     "mode": "exact-initial-baseline",
@@ -179,7 +179,7 @@
     "stylesheetOwnership": {
       "reusableCssSource": "package-only",
       "packageStylesheet": "_content/Opx.MudBlazor.FlatUi/opx-flat-ui.css",
-      "packageStylesheetSha256": "30A067EBA134C731BDA36513AF1326861D7DE0F1DA06543FE749CC979EB59071",
+      "packageStylesheetSha256": "F119F0384EBB8958431BF49E83A3305BCE7E79C0927A7527C079806C8A78FB43",
       "groupedGridScrollbarModule": "_content/Opx.MudBlazor.FlatUi/grouped-grid-scrollbars.js",
       "groupedGridScrollbarModuleSha256": "68355696CE6FC902DACCADEB467F3C11B8976CBD816816A1C9CE04887767CA93",
       "mudBlazorStylesheet": "_content/MudBlazor/MudBlazor.min.css",

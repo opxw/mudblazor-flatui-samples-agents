@@ -1,6 +1,10 @@
 # Repository agent instructions
 
-NuGet `2.2.19` is the signed consumer baseline. It adds opt-in desktop `FlatDataGrid` virtualization with static fixed-height placeholders, browser column selection, and a page-size ceiling of 1000. Keep normal grids sortable, searchable, filterable on desktop and mobile, and set `WordWrap=true` for readable text. Virtual rows require fixed height, so use a paged grid for wrapping content. See `.agents/skills/opx-flat-ui-development/references/upstream-2.2.19.md`.
+NuGet `2.2.24` is the signed consumer baseline. It retains opt-in desktop `FlatDataGrid` virtualization with static fixed-height placeholders, browser column selection, and a page-size ceiling of 1000. Keep normal grids sortable, searchable, filterable on desktop and mobile, and set `WordWrap=true` for readable text. Virtual rows require fixed height, so use a paged grid for wrapping content. See `.agents/skills/opx-flat-ui-development/references/upstream-2.2.24.md`.
+
+Keep the original package theme bootstrap before styles. Let the package preserve the requested Light, Dark, or Auto mode across Blazor enhanced navigation and resolve Auto from system preference. Avoid consumer scripts that reapply theme on focus or navigation.
+
+`OpxFlatUi:Display:HorizontalBrandInAppBar` is off by default. Enable it for a desktop Horizontal shell with a supplied `FlatAppShell.HorizontalBrand` to move the brand into the AppBar and page context into the navigation row. Keep placement package-owned.
 
 NuGet 2.2.1 visible-idle recovery: read `.agents/skills/opx-flat-ui-development/references/upstream-2.2.1.md` and `docs/WEB-RECONNECT.md`. After 30 seconds without activity, return/input or retrying/show events may trigger one bounded heartbeat without hidden/pagehide. Keep it event-driven, offline-aware and single-flight; preserve 600ms timeout, unsafe-work guards and separate Web/MAUI ownership.
 
@@ -98,7 +102,7 @@ Before creating or changing a page, layout, reusable component, CSS rule, naviga
 - `samples/Opx.MudBlazor.FlatUi.Showcase` is the shared behavioral and composition source of truth for page development.
 - For initialized admin consumers, host `MainLayout.razor` plus shared `ShowcaseNavigationCatalog` are the source of truth for mandatory Settings and the default searchable navigation scaffold.
 - NuGet `Opx.MudBlazor.FlatUi` is the only consumer dependency for reusable components; the package-source checkout is inspection authority, not a local reference.
-- The accepted public baseline is NuGet `Opx.MudBlazor.FlatUi` 2.2.19. Import additive package contracts into rules, skills, templates, and audits while preserving this repository's NuGet-only consumer boundary.
+- The accepted public baseline is NuGet `Opx.MudBlazor.FlatUi` 2.2.24. Import additive package contracts into rules, skills, templates, and audits while preserving this repository's NuGet-only consumer boundary.
 - `docs` and `README.md` explain the implemented contract but do not override compiled source.
 
 When source, rules, and documentation disagree, do not silently choose one. Preserve the accepted behavior, update stale documentation/rules in the same change, and report any unresolved conflict.
